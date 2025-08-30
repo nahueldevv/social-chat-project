@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="h-full bg-gradient-to-br from-dark-50 to-dark-100 dark:from-dark-900 dark:to-dark-950">
+  <div class="min-h-full flex items-center justify-center p-4">
+    <!-- Contenedor principal -->
+    <div class="w-full max-w-6xl bg-white dark:bg-dark-800 rounded-3xl shadow-2xl dark:shadow-dark-900/30 overflow-hidden border border-dark-100 dark:border-dark-700">
+      
+      <!-- Header con gradiente neón -->
+      <div class="bg-gradient-to-r from-neon-blue to-neon-violet text-white p-8 text-center">
+        <div class="mb-4">
+          <h1 class="text-5xl font-bold mb-2">💬 Social Chat</h1>
+          <p class="text-xl opacity-90">Conecta con amigos en tiempo real</p>
+        </div>
+        
+        <!-- Toggle de tema -->
+        <div class="flex justify-center">
+          <button class="theme-toggle" title="Cambiar tema">
+            <div class="theme-toggle-thumb"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor de formularios -->
+      <div class="flex flex-col lg:flex-row">
+        
+        <!-- Formulario de Login -->
+        <div class="flex-1 p-8 border-b lg:border-b-0 lg:border-r border-dark-200 dark:border-dark-700">
+          <div class="text-center mb-8">
+            <div class="text-4xl mb-3">🔐</div>
+            <h2 class="text-2xl font-bold text-dark-900 dark:text-white">Iniciar Sesión</h2>
+            <p class="text-dark-500 dark:text-dark-400 mt-2">Accede a tu cuenta existente</p>
+          </div>
+
+          <form id="login-form" class="space-y-6">
+            <div class="space-y-2">
+              <label for="login-username" class="block text-sm font-medium text-dark-700 dark:text-dark-300">
+                Usuario
+              </label>
+              <input
+                type="text"
+                id="login-username"
+                name="username"
+                class="input-custom"
+                placeholder="Ingresa tu usuario"
+                required
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="login-password" class="block text-sm font-medium text-dark-700 dark:text-dark-300">
+                Contraseña
+              </label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="input-custom"
+                placeholder="Ingresa tu contraseña"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-primary w-full" id="login-btn">
+              <span class="flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                </svg>
+                <span>Iniciar Sesión</span>
+              </span>
+            </button>
+
+            <div id="login-message" class="message hidden"></div>
+          </form>
+        </div>
+
+        <!-- Separador visual -->
+        <div class="hidden lg:block w-px bg-gradient-to-b from-transparent via-dark-200 dark:via-dark-700 to-transparent"></div>
+
+        <!-- Formulario de Registro -->
+        <div class="flex-1 p-8">
+          <div class="text-center mb-8">
+            <div class="text-4xl mb-3">📝</div>
+            <h2 class="text-2xl font-bold text-dark-900 dark:text-white">Registrarse</h2>
+            <p class="text-dark-500 dark:text-dark-400 mt-2">Crea una nueva cuenta</p>
+          </div>
+
+          <form id="register-form" class="space-y-6">
+            <div class="space-y-2">
+              <label for="register-username" class="block text-sm font-medium text-dark-700 dark:text-dark-300">
+                Usuario
+              </label>
+              <input
+                type="text"
+                id="register-username"
+                name="username"
+                class="input-custom"
+                placeholder="Elige un nombre de usuario"
+                required
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="register-password" class="block text-sm font-medium text-dark-700 dark:text-dark-300">
+                Contraseña
+              </label>
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                class="input-custom"
+                placeholder="Mínimo 8 caracteres"
+                required
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="register-confirm-password" class="block text-sm font-medium text-dark-700 dark:text-dark-300">
+                Confirmar Contraseña
+              </label>
+              <input
+                type="password"
+                id="register-confirm-password"
+                name="confirm-password"
+                class="input-custom"
+                placeholder="Repite tu contraseña"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-primary w-full" id="register-btn">
+              <span class="flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                </svg>
+                <span>Crear Cuenta</span>
+              </span>
+            </button>
+
+            <div id="register-message" class="message hidden"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module">
+    import { showNotification } from '/js/utils.js';
+
+    // Funciones de utilidad
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => document.querySelectorAll(selector);
+
+    // Configurar toggle de tema
+    function setupThemeToggle() {
+      const themeToggle = $('.theme-toggle');
+      if (!themeToggle) return;
+
+      // Verificar tema guardado
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      setTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        setTheme(currentTheme);
+      });
+    }
+
+    // Cambiar tema
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        $('.theme-toggle')?.classList.add('active');
+      } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        $('.theme-toggle')?.classList.remove('active');
+      }
+    }
+
+    // Mostrar mensaje
+    function showMessage(elementId, message, type) {
+      const element = $(elementId);
+      if (!element) return;
+
+      element.textContent = message;
+      element.className = `message ${type} p-4 rounded-xl text-center font-medium`;
+      element.classList.remove('hidden');
+
+      // Auto-ocultar después de 5 segundos
+      setTimeout(() => {
+        element.classList.add('hidden');
+      }, 5000);
+    }
+
+    // Configurar estado de carga del botón
+    function setButtonLoading(buttonId, loading) {
+      const button = $(buttonId);
+      if (!button) return;
+
+      if (loading) {
+        button.disabled = true;
+        button.innerHTML = `
+          <span class="flex items-center justify-center space-x-2">
+            <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>Cargando...</span>
+          </span>
+        `;
+      } else {
+        button.disabled = false;
+        if (buttonId === '#login-btn') {
+          button.innerHTML = `
+            <span class="flex items-center justify-center space-x-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+              </svg>
+              <span>Iniciar Sesión</span>
+            </span>
+          `;
+        } else {
+          button.innerHTML = `
+            <span class="flex items-center justify-center space-x-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+              </svg>
+              <span>Crear Cuenta</span>
+            </span>
+          `;
+        }
+      }
+    }
+
+    // Login
+    const loginForm = $("#login-form");
+    if (loginForm) {
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const username = $("#login-username").value.trim();
+        const password = $("#login-password").value;
+
+        if (!username || !password) {
+          showMessage("login-message", "Por favor completa todos los campos", "error");
+          return;
+        }
+
+        setButtonLoading("#login-btn", true);
+
+        try {
+          const response = await fetch("/api/user/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ username, password }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+            showMessage("#login-message", "¡Login exitoso! Redirigiendo...", "success");
+            showNotification("¡Bienvenido de vuelta!", "success");
+            setTimeout(() => {
+              window.location.href = "/chat";
+            }, 1500);
+          } else {
+            showMessage("#login-message", "Error de login" || "Error en el login", "error");
+            showNotification("Error de login" || "Error en el login", "error");
+          }
+        } catch (error) {
+          showMessage("#login-message", "Error de conexión", "error");
+          showNotification("Error de conexión", "error");
+        } finally {
+          setButtonLoading("#login-btn", false);
+        }
+      });
+    }
+
+    // Register
+    const registerForm = $("#register-form");
+    if (registerForm) {
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const username = $("#register-username").value.trim();
+        const password = $("#register-password").value;
+        const confirmPassword = $("#register-confirm-password").value;
+
+        if (!username || !password || !confirmPassword) {
+          showMessage("#register-message", "Por favor completa todos los campos", "error");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showMessage("#register-message", "Las contraseñas no coinciden", "error");
+          return;
+        }
+
+        if (password.length < 8) {
+          showMessage("#register-message", "La contraseña debe tener al menos 8 caracteres", "error");
+          return;
+        }
+
+        setButtonLoading("#register-btn", true);
+
+        try {
+          const response = await fetch("/api/user/register", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ username, password }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+            showMessage("#register-message", "¡Registro exitoso! Ahora puedes iniciar sesión", "success");
+            showNotification("¡Cuenta creada exitosamente!", "success");
+            registerForm.reset();
+          } else {
+            showMessage("#register-message", "Error de registro" || "Error en el registro", "error");
+            showNotification("Error de registro" || "Error en el registro", "error");
+          }
+        } catch (error) {
+          showMessage("#register-message", "Error de conexión", "error");
+          showNotification("Error de conexión", "error");
+        } finally {
+          setButtonLoading("#register-btn", false);
+        }
+      });
+    }
+
+    // Inicializar
+    document.addEventListener('DOMContentLoaded', () => {
+      setupThemeToggle();
+    });
+  </script>
+
+  <!-- Estilos adicionales para mensajes -->
+  <style>
+    .message {
+      transition: all 0.3s ease;
+    }
+    
+    .message.success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: 1px solid #10b981;
+    }
+    
+    .message.error {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      border: 1px solid #ef4444;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    /* Animaciones de entrada */
+    .container {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .container {
+        margin: 1rem;
+        border-radius: 1.5rem;
+      }
+      
+      .header {
+        padding: 2rem 1.5rem;
+      }
+      
+      .header h1 {
+        font-size: 2rem;
+      }
+      
+      .form-section {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</body>
+</html>

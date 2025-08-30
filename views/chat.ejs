@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> - <%= user.username %></title>
+  <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="h-full bg-gradient-to-br from-dark-50 to-dark-100 dark:from-dark-900 dark:to-dark-950" data-current-user-id="<%= user.id %>">
+  <div class="h-full flex">
+    <!-- Sidebar -->
+    <div id="sidebar" class="w-80 lg:w-80 bg-white dark:bg-dark-800 border-r border-dark-200 dark:border-dark-700 flex flex-col shadow-xl transition-all duration-300">
+      <!-- Header del sidebar -->
+      <div class="bg-gradient-to-r from-neon-blue to-neon-violet text-white p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h1 class="text-2xl font-bold">💬 Social Chat</h1>
+          <div class="flex items-center space-x-2">
+            <button class="theme-toggle" title="Cambiar tema">
+              <div class="theme-toggle-thumb"></div>
+            </button>
+            <!-- Botón de cerrar sidebar en móvil -->
+            <button class="sidebar-close lg:hidden bg-white/20 hover:bg-white/30 text-white p-2 rounded-lg transition-all duration-200" title="Cerrar sidebar">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Información del usuario -->
+        <div class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl font-bold">
+            <%= user.username.charAt(0).toUpperCase() %>
+          </div>
+          <div class="flex-1">
+            <div class="font-semibold text-lg"><%= user.username %></div>
+            <div class="text-white/80 text-sm">Usuario activo</div>
+          </div>
+          <button class="logout-btn bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- Búsqueda de usuarios -->
+      <div class="p-4 border-b border-dark-200 dark:border-dark-700">
+        <div class="relative">
+          <input
+            type="text"
+            id="search-input"
+            class="input-custom pl-10"
+            placeholder="Buscar usuarios..."
+            autocomplete="off"
+          />
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de usuarios -->
+      <div id="user-list" class="flex-1 overflow-y-auto custom-scrollbar p-4">
+        <div class="empty-state text-center py-12">
+          <div class="text-6xl mb-4">👥</div>
+          <h3 class="text-xl font-semibold text-dark-700 dark:text-dark-300 mb-2">Usuarios</h3>
+          <p class="text-dark-500 dark:text-dark-400">Busca usuarios para iniciar una conversación</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat principal -->
+    <div class="flex-1 flex flex-col bg-white dark:bg-dark-800">
+      <!-- Header del chat -->
+      <div class="bg-white dark:bg-dark-800 border-b border-dark-200 dark:border-dark-700 p-4">
+        <div class="flex items-center justify-between">
+          <!-- Botón móvil -->
+          <button class="mobile-toggle lg:hidden bg-dark-100 dark:bg-dark-700 hover:bg-dark-200 dark:hover:bg-dark-600 p-2 rounded-lg transition-colors duration-200">
+            <svg class="w-6 h-6 text-dark-600 dark:text-dark-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <!-- Contenido del header -->
+          <div id="chat-header-content" class="flex-1 flex items-center justify-center lg:justify-start">
+            <div class="empty-state text-center">
+              <div class="text-4xl mb-2">💬</div>
+              <h3 class="text-lg font-semibold text-dark-700 dark:text-dark-300">Chat</h3>
+              <p class="text-dark-500 dark:text-dark-400 text-sm">Selecciona un usuario para comenzar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor de mensajes -->
+      <div id="messages-container" class="flex-1 overflow-y-auto custom-scrollbar p-6 bg-dark-50 dark:bg-dark-900">
+        <div class="empty-state text-center py-12">
+          <div class="text-6xl mb-4">💬</div>
+          <h3 class="text-xl font-semibold text-dark-700 dark:text-dark-300 mb-2">Mensajes</h3>
+          <p class="text-dark-500 dark:text-dark-400">Selecciona un usuario para ver los mensajes</p>
+        </div>
+      </div>
+
+      <!-- Input de mensaje -->
+      <div class="bg-white dark:bg-dark-800 border-t border-dark-200 dark:border-dark-700 p-4">
+        <form id="message-form" class="flex space-x-3">
+          <input
+            type="text"
+            id="message-input"
+            class="input-custom flex-1"
+            placeholder="Escribe un mensaje..."
+            disabled
+          />
+          <button
+            type="submit"
+            id="send-btn"
+            class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            disabled
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/chat.js"></script>
+</body>
+</html>

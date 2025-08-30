@@ -1,0 +1,44 @@
+{
+  "name": "social-chat-project",
+  "version": "1.0.0",
+  "description": "Aplicación de chat social en tiempo real con Node.js, Express, Socket.IO y PostgreSQL",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "build:css": "npx tailwindcss -i ./public/css/main.css -o ./public/css/output.css --watch",
+    "build:css:prod": "npx tailwindcss -i ./public/css/main.css -o ./public/css/output.css --minify",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "chat",
+    "social",
+    "realtime",
+    "socket.io",
+    "express",
+    "postgresql",
+    "jwt",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "6.0.0",
+    "cookie": "1.0.2",
+    "cookie-parser": "1.4.7",
+    "dotenv": "^17.2.1",
+    "ejs": "3.1.10",
+    "express": "^4.18.2",
+    "jsonwebtoken": "9.0.2",
+    "postgres": "3.4.7",
+    "socket.io": "4.8.1",
+    "zod": "4.1.5"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
